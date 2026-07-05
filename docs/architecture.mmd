@@ -1,0 +1,27 @@
+graph LR
+    RS[("Redis Streams<br/>transaction events")]
+    RC[("Redis Cache")]
+    PG[("PostgreSQL + pgvector")]
+
+    SIG["Signal Agent<br/>ML classifier - 85% confidence gate"]
+    QUAL["Qualification Agent<br/>Claude tool_use - eligibility check"]
+    ENG["Engagement Agent<br/>pgvector RAG - multilingual message"]
+    ONB["Onboarding Agent<br/>conversational KYC - PAN/Aadhaar"]
+    ANA["Analytics<br/>funnel metrics - LangSmith traces"]
+
+    WA["WhatsApp Business API"]
+    YO["YONO Push"]
+    WEB["Web Dashboard"]
+
+    RS --> SIG
+    RC --> QUAL
+    SIG --> QUAL --> ENG --> ONB --> ANA
+
+    QUAL --> PG
+    ENG --> PG
+    ONB --> PG
+    ANA --> PG
+
+    ENG --> WA
+    ENG --> YO
+    ANA --> WEB
